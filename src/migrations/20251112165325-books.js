@@ -4,12 +4,14 @@
 module.exports = {
   async up (queryInterface, Sequelize) {
     await queryInterface.createTable('books', {
+      //ici je cree ma table books
       id: {
         type: Sequelize.INTEGER,
         primaryKey: true,
         autoIncrement: true,
       },
       title: {
+        //ici je cree ma colonne title ou je limite a 150 caractères
         type: Sequelize.STRING(150),
         allowNull: false,
         validate: {
@@ -17,6 +19,7 @@ module.exports = {
         },
       },
       author: {
+        //ici je cree ma colonne author ou je limite a 150 caractères
         type: Sequelize.STRING(150),
         allowNull: false,
         validate: {
@@ -42,11 +45,6 @@ module.exports = {
   },
 
   async down (queryInterface, Sequelize) {
-    /**
-     * Add reverting commands here.
-     *
-     * Example:
-     * await queryInterface.dropTable('users');
-     */
+    await queryInterface.dropTable('books');
   }
 };
