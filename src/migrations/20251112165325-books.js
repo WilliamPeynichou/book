@@ -10,17 +10,17 @@ module.exports = {
         autoIncrement: true,
       },
       title: {
-        type: Sequelize.STRING,
+        type: Sequelize.STRING(150),
         allowNull: false,
         validate: {
-          len: [3, 150],
+        len: [3, 150],
         },
       },
       author: {
-        type: Sequelize.STRING,
+        type: Sequelize.STRING(150),
         allowNull: false,
         validate: {
-          len: [3, 150],
+        len: [3, 150],
         },
       },
       disponibility: {
